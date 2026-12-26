@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Register · Volunteer Connect{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-box">
+    <h2>Create your account</h2>
+    <p class="auth-sub">Join as a volunteer or as an organization.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn auth-btn">Register</button>
+    </form>
+    <p class="auth-foot">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+  </div>
+</section>
+{% endblock %}

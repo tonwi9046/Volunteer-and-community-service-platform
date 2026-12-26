@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Volunteer Connect{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="{% url 'home' %}">Volunteer<span>Connect</span></a>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="#">Opportunities</a>
+      {% if user.is_authenticated %}
+        <span class="hello">Hi, {{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" class="logout-form">
+          {% csrf_token %}
+          <button type="submit" class="btn-small">Logout</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a class="btn-small" href="{% url 'register' %}">Register</a>
+      {% endif %}
+    
+    </nav>
+  </header>
+
+  <main>
+        {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>Volunteer Connect · Web Technology Project · Israt Jahan Tonwi</p>
+  </footer>
+</body>
+</html>
